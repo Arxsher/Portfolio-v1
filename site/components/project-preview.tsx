@@ -260,7 +260,7 @@ function LiveDot() {
   );
 }
 
-function MetaLine({ meta, className }: { meta: PreviewMeta[]; className?: string }) {
+export function MetaLine({ meta, className }: { meta: PreviewMeta[]; className?: string }) {
   if (!meta.length) return null;
   return (
     <p className={cn("flex flex-wrap items-center gap-x-1.5 text-[12px]/[1.5] text-tertiary tabular-nums", className)}>
@@ -279,7 +279,7 @@ function MetaLine({ meta, className }: { meta: PreviewMeta[]; className?: string
   );
 }
 
-function Tags({ tags, className }: { tags: string[]; className?: string }) {
+export function Tags({ tags, className }: { tags: string[]; className?: string }) {
   if (!tags.length) return null;
   return (
     <ul aria-label="Tags" className={cn("flex flex-wrap gap-1", className)}>
@@ -374,12 +374,12 @@ const INTENT_MS = 70;
 const HANG = 0.3;
 
 /** Drum: one project per STEP radians on a cylinder of radius R px. */
-const STEP = 0.7;
-const R = 70;
+export const STEP = 0.7;
+export const R = 70;
 /** Counter digit line height (px). */
-const DIGIT_H = 14;
+export const DIGIT_H = 14;
 
-const DOTS: CSSProperties = {
+export const DOTS: CSSProperties = {
   backgroundImage: "radial-gradient(circle, var(--line-dash) 0.85px, transparent 1.25px)",
   backgroundSize: "11px 11px",
   backgroundPosition: "center",
@@ -387,7 +387,7 @@ const DOTS: CSSProperties = {
   WebkitMaskImage: "radial-gradient(ellipse 62% 78% at 50% 50%, #000 15%, transparent 78%)",
 };
 /** A soft pool of light behind the tile, so the panel has some depth. */
-const GLOW: CSSProperties = {
+export const GLOW: CSSProperties = {
   backgroundImage:
     "radial-gradient(closest-side, color-mix(in oklab, var(--float) 85%, transparent), transparent)",
   backgroundSize: "190px 150px",
@@ -396,7 +396,7 @@ const GLOW: CSSProperties = {
 };
 const HIDDEN: CSSProperties = { visibility: "hidden" };
 
-function DigitColumn({ part, digits }: { part: "units" | "tens"; digits: number }) {
+export function DigitColumn({ part, digits }: { part: "units" | "tens"; digits: number }) {
   return (
     <span className="inline-block overflow-hidden" style={{ height: DIGIT_H }}>
       <span data-digits={part} className="block will-change-transform">

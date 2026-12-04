@@ -800,6 +800,24 @@ html[data-theme-changing] *::after {
     top: 24px;
   }
 }
+/* Home work on phones: the scroll-driven project card replaces the rows
+   (components/home/work-reel.tsx). Each project gets 40% of a screen of
+   scroll, plus a held beat at the end. */
+.work-reel {
+  display: none;
+}
+.work-track {
+  height: calc(100svh + (var(--reel-n) - 1) * 40svh + 20svh);
+}
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  html[data-js] .work-reel {
+    display: block;
+  }
+  html[data-js] .work-rows {
+    display: none;
+  }
+}
+
 /* Tucked up under the end of the hero's track, so the lab block arrives just
    as the hero lets go (its pinned box is mostly empty below the block). */
 .lab-track {

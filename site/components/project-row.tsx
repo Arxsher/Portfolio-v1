@@ -11,6 +11,7 @@
 // same details inline for keyboard focus.
 
 import { ProjectRows, type PreviewMeta, type ProjectPreview } from "@/components/project-preview";
+import { WorkReel } from "@/components/home/work-reel";
 
 /** What a row needs. Full projects from projects.json fit this shape. */
 export type ProjectSummary = {
@@ -36,6 +37,19 @@ export function ProjectList({
   className?: string;
 }) {
   return <ProjectRows items={projects.map(toPreview)} total={total} className={className} />;
+}
+
+/** The home page's projects: the rows, and on phones the scroll-driven card instead. */
+export function ProjectShowcase({ projects, total }: { projects: ReadonlyArray<ProjectSummary>; total?: number }) {
+  const items = projects.map(toPreview);
+  return (
+    <>
+      <div className="work-rows">
+        <ProjectRows items={items} total={total} />
+      </div>
+      <WorkReel items={items} total={total} />
+    </>
+  );
 }
 
 /* ---------------------------------------------------------------------- */
