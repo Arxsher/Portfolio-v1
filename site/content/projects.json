@@ -75,7 +75,7 @@
     "date": "December 2026",
     "status": "Live",
     "body": [
-      "Apple's liquid glass in the browser. One React component and one SVG filter bend the real pixels behind it, with 128 samples of Snell's law across the rim, a light that catches the edge, and glass that merges as you drag it.",
+      "Apple's liquid glass in the browser. One React component and one SVG filter bend the real pixels behind it, with 128 samples of Snell's law across the rim, and a light that catches the edge.",
       "The site is a guide and a playground in one: interactive figures walk through the optics step by step, and every component on the page, from the navbar to the music player, is built from the same glass."
     ],
     "tags": [
