@@ -70,22 +70,25 @@
   {
     "slug": "liquid-glass",
     "name": "Liquid Glass",
-    "tagline": "A liquid glass website, coming soon",
-    "category": "wip",
-    "date": "In progress",
-    "status": "In Progress",
+    "tagline": "Liquid glass for the web, in React",
+    "category": "ui",
+    "date": "December 2026",
+    "status": "Live",
     "body": [
-      "A work in progress: a website built around the liquid glass look.",
-      "It's still being built. The live link will land here as soon as it ships."
+      "Apple's liquid glass in the browser. One React component and one SVG filter bend the real pixels behind it, with 128 samples of Snell's law across the rim, a light that catches the edge, and glass that merges as you drag it.",
+      "The site is a guide and a playground in one: interactive figures walk through the optics step by step, and every component on the page, from the navbar to the music player, is built from the same glass."
     ],
     "tags": [
-      "liquid-glass",
-      "ui",
-      "wip"
+      "react",
+      "svg",
+      "liquid-glass"
     ],
     "features": [],
     "architecture": [],
-    "links": {}
+    "links": {
+      "github": "https://github.com/Arxsher/react-liquid-glass-svg",
+      "live": "https://arsher.is-a.dev/liquid-glass/"
+    }
   },
   {
     "slug": "laya",

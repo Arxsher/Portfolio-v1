@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <clipPath id="ball"><circle cx="32" cy="32" r="28"/></clipPath>
+    <!-- dark, see-through body; light only where the rim curves away (Fresnel) -->
+    <radialGradient id="body" cx="32" cy="30" r="29" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#030208" stop-opacity=".7"/>
+      <stop offset=".82" stop-color="#07060e" stop-opacity=".72"/>
+      <stop offset=".95" stop-color="#b8c2ff" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".35"/>
+    </radialGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".3" stop-color="#fffbe8" stop-opacity=".85"/>
+      <stop offset=".6" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset=".88" stop-color="#fff" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".5"/>
+    </linearGradient>
+    <linearGradient id="rainfade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity=".35"/>
+      <stop offset=".25" stop-color="#fff"/>
+      <stop offset=".6" stop-color="#fff" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="topfade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".35" stop-color="#fff" stop-opacity="1"/>
+      <stop offset=".75" stop-color="#fff" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="rainmask" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="url(#rainfade)"/></mask>
+    <mask id="topmask" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="url(#topfade)"/></mask>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".35"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".3"/>
+    </linearGradient>
+    <filter id="soft" filterUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><feGaussianBlur stdDeviation=".45"/></filter>
+    <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><feGaussianBlur stdDeviation="1.6"/></filter>
+  </defs>
+  <g clip-path="url(#ball)">
+    <circle cx="32" cy="32" r="28" fill="url(#body)"/>
+    <!-- thin light just under the top of the sphere -->
+    <g mask="url(#topmask)">
+      <path d="M13 15.5 Q32 4.5 51 15.5" fill="none" stroke="#eef1ff" stroke-width="2" stroke-linecap="round" opacity=".7" filter="url(#glow)"/>
+      <path d="M15 14.5 Q32 5.5 49 14.5" fill="none" stroke="#fff" stroke-width=".8" stroke-linecap="round" opacity=".7" filter="url(#soft)"/>
+    </g>
+    <!-- the rainbow: dispersion, red on top to violet below, fading to the right -->
+    <g mask="url(#rainmask)" filter="url(#soft)" fill="none">
+      <path d="M8 22.4 Q30 12.6 56 21.4" stroke="#ff453a" stroke-width=".75"/>
+      <path d="M8 23.1 Q30 13.3 56 22.1" stroke="#ff9f0a" stroke-width=".75"/>
+      <path d="M8 23.8 Q30 14 56 22.8" stroke="#ffd60a" stroke-width=".75"/>
+      <path d="M8 24.5 Q30 14.7 56 23.5" stroke="#30d158" stroke-width=".75"/>
+      <path d="M8 25.2 Q30 15.4 56 24.2" stroke="#0a84ff" stroke-width=".75"/>
+      <path d="M8 25.9 Q30 16.1 56 24.9" stroke="#5e5ce6" stroke-width=".75"/>
+    </g>
+    <!-- a faint smear of light on the right -->
+    <path d="M42 27 Q53 29 59 36" fill="none" stroke="#dfe4ff" stroke-width="3.2" opacity=".16" filter="url(#glow)"/>
+    <!-- the bright band below: blue fringe above, white core, gold beneath -->
+    <path d="M3 40.5 Q32 47 61 39.5" fill="none" stroke="#3b82f6" stroke-width="1.6" opacity=".75" filter="url(#soft)"/>
+    <path d="M3 43 Q32 49.8 61 42" fill="none" stroke="url(#band)" stroke-width="3.6" filter="url(#soft)"/>
+    <path d="M5 46.2 Q32 52.8 59 45.2" fill="none" stroke="#ffb020" stroke-width="1.5" opacity=".95" filter="url(#soft)"/>
+    <path d="M7 48.4 Q32 54.6 57 47.4" fill="none" stroke="#ff7a1a" stroke-width=".7" opacity=".6" filter="url(#soft)"/>
+    <!-- where the band meets the rim it blooms -->
+    <ellipse cx="7.5" cy="44" rx="4.5" ry="6.5" fill="#fff" opacity=".6" filter="url(#glow)"/>
+    <ellipse cx="57" cy="42.5" rx="3.5" ry="5.5" fill="#fff" opacity=".45" filter="url(#glow)"/>
+    <!-- a soft reflection near the bottom -->
+    <path d="M18 55 Q32 59 46 55" fill="none" stroke="#fff" stroke-width="1.6" opacity=".18" filter="url(#glow)"/>
+  </g>
+  <circle cx="32" cy="32" r="27.7" fill="none" stroke="url(#edge)" stroke-width=".7"/>
+</svg>

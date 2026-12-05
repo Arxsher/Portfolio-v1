@@ -88,6 +88,12 @@ export const site = {
 
   writing: [
     {
+      title: "Liquid glass on the web, in React",
+      date: "2026-12-05",
+      href: "https://arsher.is-a.dev/liquid-glass/",
+      external: true,
+    },
+    {
       title: "Artificial General Intelligence",
       date: "2026-05-04",
       href: "https://agi-frontier.vercel.app/",
